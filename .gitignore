@@ -1,0 +1,22 @@
+# Private LoRa network key: never commit
+secret_key.h
+
+# Model weights: made locally (shared/model/README.md), except the backup copy
+*.cact
+!shared/model/backup/whistle_d4.cact
+
+# ESP-IDF
+build/
+build-*/
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock
+
+# Python, editors, OS
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store
+Thumbs.db
