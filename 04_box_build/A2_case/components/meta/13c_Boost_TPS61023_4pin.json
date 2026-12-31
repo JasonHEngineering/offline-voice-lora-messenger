@@ -1,0 +1,61 @@
+{
+ "name": "13c_Boost_TPS61023_4pin",
+ "title": "TPS61023 5 V boost board, 4 pins on the short edge (bought), header mounted",
+ "notes": [
+  "17.8 x 11.3 x 4.4 mm (seller drawing). Pins VIN GND 5V EN, 2.54 from the edge as on Adafruit 4654 (same size and labels)."
+ ],
+ "items": [
+  {
+   "label": "PCB",
+   "colour": [
+    0.08,
+    0.08,
+    0.1
+   ]
+  },
+  {
+   "label": "Inductor_1R0",
+   "colour": [
+    0.15,
+    0.15,
+    0.15
+   ]
+  },
+  {
+   "label": "Parts",
+   "colour": [
+    0.9,
+    0.85,
+    0.7
+   ]
+  },
+  {
+   "label": "Header_plastic_1x4",
+   "colour": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "label": "Header_pins_1x4_VIN_GND_5V_EN",
+   "colour": [
+    0.85,
+    0.68,
+    0.25
+   ]
+  }
+ ],
+ "bbox": {
+  "xmin": -8.9,
+  "xmax": 8.9,
+  "ymin": -5.65,
+  "ymax": 5.65,
+  "zmin": -8.5,
+  "zmax": 4.4,
+  "dx": 17.8,
+  "dy": 11.3,
+  "dz": 12.9
+ },
+ "ref_points": {}
+}

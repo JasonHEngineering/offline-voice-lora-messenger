@@ -1,0 +1,182 @@
+{
+ "name": "03_XIAO-ESP32S3_WioSX1262_kit",
+ "title": "Seeed XIAO ESP32-S3 + Wio-SX1262 (B2B stacked), headers mounted",
+ "notes": [
+  "XIAO 21 x 17.8 x 1.2 PCB (Seeed figure). USB-C at -X, protrudes ~1.3 mm.",
+  "BOOT (+Y) and RESET (-Y) beside the USB-C, orange user LED (GPIO21): CHECK sides on your board.",
+  "Wio-SX1262 modelled UNDER the XIAO, 1.6 mm B2B gap, LoRa U.FL on its underside at +X: STACK HEIGHT, U.FL AND BUTTON POSITIONS ARE ESTIMATES, MEASURE.",
+  "Headers (2x7, rows 15.24 apart) modelled as passing the Wio board edge, plastic below the Wio; pin tips ~ -12.1.",
+  "The XIAO's own Wi-Fi U.FL (+X,+Y corner) is unused."
+ ],
+ "items": [
+  {
+   "label": "XIAO_PCB",
+   "colour": [
+    0.08,
+    0.08,
+    0.1
+   ]
+  },
+  {
+   "label": "XIAO_shield_can",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "XIAO_USB-C",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "XIAO_BTN_BOOT",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "XIAO_BTN_BOOT_cap",
+   "colour": [
+    0.92,
+    0.92,
+    0.9
+   ]
+  },
+  {
+   "label": "XIAO_BTN_RESET",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "XIAO_BTN_RESET_cap",
+   "colour": [
+    0.92,
+    0.92,
+    0.9
+   ]
+  },
+  {
+   "label": "XIAO_LED_user_orange_GPIO21",
+   "colour": [
+    1.0,
+    0.55,
+    0.1
+   ]
+  },
+  {
+   "label": "XIAO_LED_charge_red",
+   "colour": [
+    0.75,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "label": "XIAO_UFL_WiFi_antenna",
+   "colour": [
+    0.85,
+    0.68,
+    0.25
+   ]
+  },
+  {
+   "label": "WioSX1262_PCB",
+   "colour": [
+    0.08,
+    0.08,
+    0.1
+   ]
+  },
+  {
+   "label": "B2B_connector_mated",
+   "colour": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "label": "WioSX1262_module",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "WioSX1262_UFL_LoRa_antenna",
+   "colour": [
+    0.85,
+    0.68,
+    0.25
+   ]
+  },
+  {
+   "label": "WioSX1262_user_button",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "Header_plastic_2x7",
+   "colour": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "label": "Header_pins_2x7",
+   "colour": [
+    0.85,
+    0.68,
+    0.25
+   ]
+  }
+ ],
+ "bbox": {
+  "xmin": -11.8,
+  "xmax": 10.5,
+  "ymin": -8.9,
+  "ymax": 8.9,
+  "zmin": -12.6,
+  "zmax": 4.430000000000001,
+  "dx": 22.3,
+  "dy": 17.8,
+  "dz": 17.03
+ },
+ "ref_points": {
+  "usb_mouth": [
+   -11.8,
+   0,
+   2.83
+  ],
+  "btn_boot": [
+   -7.6,
+   6.4,
+   2.55
+  ],
+  "led_user": [
+   -4.2,
+   -6.0,
+   1.6
+  ],
+  "ufl_lora": [
+   8.5,
+   3.5,
+   -3.85
+  ]
+ }
+}

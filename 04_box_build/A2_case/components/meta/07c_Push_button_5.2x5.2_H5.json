@@ -1,0 +1,53 @@
+{
+ "name": "07c_Push_button_5.2x5.2_H5",
+ "title": "Push button 5.2 x 5.2 mm SMT tactile, H 5.0 mm, NO (used twice: talk and discard)",
+ "notes": [
+  "Seller drawing: body 5.2 x 5.2 x 1.3, total height 5.0 +/-0.1, stem dia 2.0 +/-0.2, legs 6.5 overall x 3.7 pitch.",
+  "Z = 0 is the PCB face. Rated 50 mA / 12 V DC: signal use only (GPIO to GND).",
+  "Pins 1-2 are joined and 3-4 are joined: wire across 1 and 3."
+ ],
+ "items": [
+  {
+   "label": "Body_5.2x5.2",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "Stem_dia2",
+   "colour": [
+    0.8,
+    0.65,
+    0.3
+   ]
+  },
+  {
+   "label": "Legs_SMT",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  }
+ ],
+ "bbox": {
+  "xmin": -3.25,
+  "xmax": 3.25,
+  "ymin": -2.6,
+  "ymax": 2.6,
+  "zmin": 0.0,
+  "zmax": 5.0,
+  "dx": 6.5,
+  "dy": 5.2,
+  "dz": 5.0
+ },
+ "ref_points": {
+  "actuator_top": [
+   0,
+   0,
+   5.0
+  ]
+ }
+}

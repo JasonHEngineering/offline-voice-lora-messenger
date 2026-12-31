@@ -1,10 +1,25 @@
 # 04: Box build (adaptor board, push buttons, battery)
 
-> **Work in progress.** The parts have not arrived yet. The program compiles, but nothing here
-> has been tested on hardware. Build and test [package 03](../03_desktop_system/README.md) first.
+> **Work in progress, not tested.** The program compiles, but the circuit board, the case and the
+> parts have not been built or tested yet. **Testing will not take place until the end of January 2027.**
+> If you order or build anything before then, it is at your own risk.
+> Build and test [package 03](../03_desktop_system/README.md) first.
 
 The same messenger as package 03, moved from jumper wires onto an adaptor board in a case.
 It adds **two push buttons**, so you can check a sentence before it is sent.
+
+## What is in this folder
+
+| Folder | What it is |
+|---|---|
+| [A2_case](A2_case/README.md) | 3D-printed case, print files and [parts checklist](A2_case/A2_parts_checklist.html) (download it to open it) |
+| [kicad](kicad/README.md) | Schematic ([PDF](kicad/walkie_talkie/walkie_talkie.pdf)), circuit board and Gerber files |
+| [n16r8_whistle_walkie](n16r8_whistle_walkie/LINK.md) | Program for the N16R8 |
+
+**Known problem:** the case model shows the XIAO's radio board on the wrong side, so the case may
+still change. See the [case notes](A2_case/README.md).
+
+You may use and change these designs if you credit me: see [LICENSE.md](LICENSE.md).
 
 ## What is different from package 03
 
@@ -72,7 +87,9 @@ for the adaptor board.
 An unsent draft is dropped after 2 minutes. BOOT on the N16R8 also works as talk, and holding
 BOOT on the XIAO also discards.
 
-## To do when the parts arrive
+## To do: testing, from the end of January 2027
+
+- [ ] Measure the XIAO with its radio board and the LoRa cable, then correct the case
 
 - [ ] Check the adaptor board for shorts, and its 5 V output, before plugging in any board
 - [ ] N16R8 to XIAO link: the OLED changes from `No STT yet` to `Ready`
@@ -81,4 +98,4 @@ BOOT on the XIAO also discards.
 - [ ] Battery gauge: set `BATT_SENSE` to `1` in the XIAO sketch, only once its resistors are
       connected
 - [ ] Runtime on battery, and radio range inside the case
-- [ ] Add the schematic, board files, case files and photos to this folder
+- [ ] Add photos to this folder

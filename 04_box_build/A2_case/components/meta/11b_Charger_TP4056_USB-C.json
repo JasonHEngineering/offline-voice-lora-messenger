@@ -1,0 +1,85 @@
+{
+ "name": "11b_Charger_TP4056_USB-C",
+ "title": "TP4056 1 A LiPo charger with battery protection, USB-C (bought)",
+ "notes": [
+  "28 x 17.2 mm; pad columns 14.0 apart, rows 23 apart, B-/B+ 8.92 apart: not a 2.54 grid, so wire it.",
+  "PCB thickness and USB overhang not dimensioned: MEASURE.",
+  "No power path: charge with the device switched off."
+ ],
+ "items": [
+  {
+   "label": "PCB",
+   "colour": [
+    0.05,
+    0.25,
+    0.65
+   ]
+  },
+  {
+   "label": "USB-C_charge_in",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "TP4056_SOP8",
+   "colour": [
+    0.15,
+    0.15,
+    0.15
+   ]
+  },
+  {
+   "label": "Protection_FET",
+   "colour": [
+    0.15,
+    0.15,
+    0.15
+   ]
+  },
+  {
+   "label": "Protection_IC",
+   "colour": [
+    0.15,
+    0.15,
+    0.15
+   ]
+  },
+  {
+   "label": "LEDs",
+   "colour": [
+    0.75,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "label": "Solder_tails",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  }
+ ],
+ "bbox": {
+  "xmin": -15.0,
+  "xmax": 14.000000000000002,
+  "ymin": -8.6,
+  "ymax": 8.6,
+  "zmin": -1.2,
+  "zmax": 4.430000000000001,
+  "dx": 29.0,
+  "dy": 17.2,
+  "dz": 5.630000000000001
+ },
+ "ref_points": {
+  "usb_mouth": [
+   -15.0,
+   0,
+   2.83
+  ]
+ }
+}

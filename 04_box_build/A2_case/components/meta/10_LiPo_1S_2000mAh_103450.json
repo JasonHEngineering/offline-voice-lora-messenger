@@ -1,0 +1,63 @@
+{
+ "name": "10_LiPo_1S_2000mAh_103450",
+ "title": "1S LiPo 2000 mAh, 103450 pouch (10 x 34 x 50) with PCM, JST-PH lead",
+ "notes": [
+  "Origin: cell centre in XY, Z = 0 bottom face. PCM end at +X.",
+  "Leads shown 50 mm straight + JST-PH 2.0 plug (6 x 6 x 4.5).",
+  "Allow +~10 % thickness for swelling: pocket ~ 11 x 35 x 51 min, no sharp edges, keep away from the antenna."
+ ],
+ "items": [
+  {
+   "label": "Pouch_cell",
+   "colour": [
+    0.8,
+    0.8,
+    0.83
+   ]
+  },
+  {
+   "label": "PCM_with_tape",
+   "colour": [
+    0.95,
+    0.7,
+    0.1
+   ]
+  },
+  {
+   "label": "Wire_red",
+   "colour": [
+    0.85,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "label": "Wire_black",
+   "colour": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "label": "JST-PH_2p_plug",
+   "colour": [
+    0.92,
+    0.92,
+    0.9
+   ]
+  }
+ ],
+ "bbox": {
+  "xmin": -25.0,
+  "xmax": 81.0,
+  "ymin": -17.0,
+  "ymax": 17.0,
+  "zmin": -2.220446049250313e-16,
+  "zmax": 10.0,
+  "dx": 106.0,
+  "dy": 34.0,
+  "dz": 10.0
+ },
+ "ref_points": {}
+}

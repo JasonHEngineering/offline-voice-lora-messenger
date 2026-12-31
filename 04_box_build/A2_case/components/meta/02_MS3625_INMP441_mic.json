@@ -1,0 +1,70 @@
+{
+ "name": "02_MS3625_INMP441_mic",
+ "title": "MS3625 (INMP441-compatible) I2S MEMS mic breakout, headers mounted",
+ "notes": [
+  "Round PCB dia 14 x 1.2 assumed (common INMP441 module): MEASURE the MS3625.",
+  "Mic chip on the header (bottom) side; acoustic port (dia 1.0) through the PCB, opening on the TOP face (+Z).",
+  "Enclosure: +Z face goes against the wall behind a sound hole; add a foam/rubber gasket ring.",
+  "6 pins: two rows of 3 at x = +/-3.67 (rows 7.1 to 7.62 mm apart in published footprints), 2.54 pitch, pins pointing -Z."
+ ],
+ "items": [
+  {
+   "label": "PCB",
+   "colour": [
+    0.05,
+    0.25,
+    0.65
+   ]
+  },
+  {
+   "label": "INMP441_chip_bottom",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "SOUND_PORT_marker_top",
+   "colour": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "label": "Header_plastic_2x3",
+   "colour": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "label": "Header_pins_2x3",
+   "colour": [
+    0.85,
+    0.68,
+    0.25
+   ]
+  }
+ ],
+ "bbox": {
+  "xmin": -7.0,
+  "xmax": 7.0,
+  "ymin": -7.0,
+  "ymax": 7.0,
+  "zmin": -8.5,
+  "zmax": 2.5999999999999996,
+  "dx": 14.0,
+  "dy": 14.0,
+  "dz": 11.1
+ },
+ "ref_points": {
+  "sound_port": [
+   0,
+   0,
+   1.2
+  ]
+ }
+}

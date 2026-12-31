@@ -1,0 +1,98 @@
+{
+ "name": "06_OLED_0.96_SSD1306_I2C",
+ "title": "0.96\" 128x64 SSD1306 I2C OLED module, header mounted (pins to the back)",
+ "notes": [
+  "PCB 25 x 27 x 1.2, glass 1.4 thick (kitsguru KLCD052 drawing); page text says 27.5 long.",
+  "Hole spacing 21.2 x 23.1 is scaled from the drawing, not dimensioned: locate the board by its edges.",
+  "Lit area 21.74 x 10.86; yellow band = top 16 rows (nearest the pins).",
+  "Pin order GND VDD SCK SDA (1 to 4)."
+ ],
+ "items": [
+  {
+   "label": "PCB",
+   "colour": [
+    0.05,
+    0.25,
+    0.65
+   ]
+  },
+  {
+   "label": "Glass_24.4x18.7",
+   "colour": [
+    0.2,
+    0.22,
+    0.25
+   ]
+  },
+  {
+   "label": "ActiveArea_yellow_rows0-15",
+   "colour": [
+    0.95,
+    0.85,
+    0.15
+   ]
+  },
+  {
+   "label": "ActiveArea_blue_rows16-63",
+   "colour": [
+    0.25,
+    0.55,
+    0.95
+   ]
+  },
+  {
+   "label": "FPC_fold",
+   "colour": [
+    0.75,
+    0.45,
+    0.25
+   ]
+  },
+  {
+   "label": "Back_components",
+   "colour": [
+    0.15,
+    0.15,
+    0.15
+   ]
+  },
+  {
+   "label": "Header_plastic_1x4",
+   "colour": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "label": "Header_pins_1x4_GND_VDD_SCK_SDA",
+   "colour": [
+    0.85,
+    0.68,
+    0.25
+   ]
+  }
+ ],
+ "bbox": {
+  "xmin": -12.5,
+  "xmax": 12.5,
+  "ymin": -13.5,
+  "ymax": 13.5,
+  "zmin": -8.5,
+  "zmax": 2.5999999999999996,
+  "dx": 25.0,
+  "dy": 27.0,
+  "dz": 11.1
+ },
+ "ref_points": {
+  "active_area_centre": [
+   0,
+   1.9,
+   2.5999999999999996
+  ],
+  "active_area": [
+   21.74,
+   10.86
+  ]
+ }
+}

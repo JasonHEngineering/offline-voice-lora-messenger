@@ -1,0 +1,53 @@
+{
+ "name": "12b_Power_switch_slide_SS12D00_6mm",
+ "title": "On/off slide switch SS12D00 (SPDT), 6 mm handle",
+ "notes": [
+  "Seller drawing: body 8.5 x 3.5, slot 3.6 x 1.64, handle 1.5 wide, pin pitch 2.5. Body height 3.6 and pin length 3.8 scaled from the drawing: MEASURE.",
+  "Z = 0 is the body face the handle comes out of; handle drawn at one end of its ~2.1 mm travel.",
+  "RATING: SS12D00-type parts are 0.3-0.5 A. The calculated peak is about 1 A, so it controls the booster's En pin, not the full current."
+ ],
+ "items": [
+  {
+   "label": "Body_8.5x3.5",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "Handle_6mm",
+   "colour": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "label": "Pins_x3",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  }
+ ],
+ "bbox": {
+  "xmin": -4.25,
+  "xmax": 4.25,
+  "ymin": -1.75,
+  "ymax": 1.75,
+  "zmin": -7.4,
+  "zmax": 6.0,
+  "dx": 8.5,
+  "dy": 3.5,
+  "dz": 13.4
+ },
+ "ref_points": {
+  "handle_top": [
+   1.05,
+   0,
+   6.0
+  ]
+ }
+}

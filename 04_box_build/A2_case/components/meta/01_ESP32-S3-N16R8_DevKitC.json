@@ -1,0 +1,159 @@
+{
+ "name": "01_ESP32-S3-N16R8_DevKitC",
+ "title": "ESP32-S3-N16R8 dev board (DevKitC-1 style, 2x USB-C), headers mounted",
+ "notes": [
+  "PCB 63.5 x 28 x 1.6 assumed (one source lists 57.15 x 27.94): MEASURE.",
+  "2x22 male headers, rows 25.4 mm apart, plastic under PCB, 6 mm pins pointing -Z.",
+  "USB-C ports at -X end; +Y port labelled COM (CH343, flashing), -Y port USB (native): CHECK silkscreen.",
+  "BOOT (+Y) / RST (-Y) buttons, RGB LED (GPIO48) positions approximate.",
+  "WROOM-1 geometry from the KiCad 10 library (accurate); antenna end at +X, keep metal/battery away from it."
+ ],
+ "items": [
+  {
+   "label": "PCB",
+   "colour": [
+    0.08,
+    0.08,
+    0.1
+   ]
+  },
+  {
+   "label": "ESP32-S3-WROOM-1_N16R8",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "USB-C_COM",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "USB-C_USB",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "BTN_BOOT",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "BTN_BOOT_cap",
+   "colour": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "label": "BTN_RST",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "BTN_RST_cap",
+   "colour": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "label": "LED_RGB_GPIO48",
+   "colour": [
+    0.95,
+    0.95,
+    0.95
+   ]
+  },
+  {
+   "label": "CH343P",
+   "colour": [
+    0.15,
+    0.15,
+    0.15
+   ]
+  },
+  {
+   "label": "LDO",
+   "colour": [
+    0.15,
+    0.15,
+    0.15
+   ]
+  },
+  {
+   "label": "LED_PWR",
+   "colour": [
+    0.75,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "label": "Header_plastic_2x22",
+   "colour": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "label": "Header_pins_2x22",
+   "colour": [
+    0.85,
+    0.68,
+    0.25
+   ]
+  }
+ ],
+ "bbox": {
+  "xmin": -32.35,
+  "xmax": 31.750000000000004,
+  "ymin": -14.0,
+  "ymax": 14.0,
+  "zmin": -8.5,
+  "zmax": 4.83,
+  "dx": 64.10000000000001,
+  "dy": 28.0,
+  "dz": 13.33
+ },
+ "ref_points": {
+  "usb_com_mouth": [
+   -32.35,
+   6.6,
+   3.23
+  ],
+  "usb_native_mouth": [
+   -32.35,
+   -6.6,
+   3.23
+  ],
+  "rgb_led": [
+   -13.0,
+   0,
+   3.2
+  ],
+  "btn_boot": [
+   -21,
+   9,
+   3.7
+  ],
+  "pin_tip_z": -8.5
+ }
+}

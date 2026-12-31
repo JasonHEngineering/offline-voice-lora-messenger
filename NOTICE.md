@@ -1,5 +1,10 @@
 # Credits and licences
 
+Copyright 2026 Jason H (JasonHEngineering) for the parts written for this project. You may use them
+if you keep this credit. Code is under the Apache License 2.0 ([LICENSE](LICENSE)). The case and
+circuit board designs in `04_box_build` are under CC BY 4.0
+([04_box_build/LICENSE.md](04_box_build/LICENSE.md)).
+
 The speech recognition in this repository is based on
 [whistle-esp32](https://github.com/andrisgauracs/whistle-esp32) by Andris
 Gauracs and contributors (commit `383e008`), Apache License 2.0. The Whistle model and its weights are by
@@ -14,6 +19,7 @@ original weights are not stored here; a trimmed copy is (see below). See
 | `01_stt_standalone/whistle_demo` | whistle-esp32 `esp32/whistle_demo` | see `LOCAL CHANGES` at the top of `main/main.c`: pins, BOOT button, English only, high-pass filter, UART text link, UART console |
 | `04_box_build/n16r8_whistle_walkie` | derived from the app above | adds draft / send / re-record / discard, two push buttons and the link wiring setting |
 | `02_lora_standalone`, `03_desktop_system/xiao_stt_walkie_v6` | written for this project | |
+| `04_box_build/A2_case`, `04_box_build/kicad` | designed for this project, with some symbols, footprints and 3D models by others | see [04_box_build/LICENSE.md](04_box_build/LICENSE.md) |
 
 ## Model trimming
 

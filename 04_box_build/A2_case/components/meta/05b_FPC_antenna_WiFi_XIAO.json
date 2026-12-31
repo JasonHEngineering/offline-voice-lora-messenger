@@ -1,0 +1,61 @@
+{
+ "name": "05b_FPC_antenna_WiFi_XIAO",
+ "title": "Wi-Fi/BT FPC antenna (XIAO ESP32-S3), 37 x 12 mm plate, 40 mm pigtail",
+ "notes": [
+  "Plate 37 x 12 x 0.2 (measured); stick it flat to a PLASTIC wall with its adhesive.",
+  "Pigtail ~40 mm (measured): the U.FL socket must be within ~30 mm straight line of the feed end.",
+  "Keep >= 5-10 mm from boards, battery and metal; keep the two antennas apart and at right angles to each other."
+ ],
+ "items": [
+  {
+   "label": "Plate",
+   "colour": [
+    0.08,
+    0.08,
+    0.1
+   ]
+  },
+  {
+   "label": "Solder_pad",
+   "colour": [
+    0.78,
+    0.78,
+    0.8
+   ]
+  },
+  {
+   "label": "Pigtail_1.13mm_40mm",
+   "colour": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "label": "UFL_plug",
+   "colour": [
+    0.85,
+    0.68,
+    0.25
+   ]
+  }
+ ],
+ "bbox": {
+  "xmin": -18.5,
+  "xmax": 60.5,
+  "ymin": -6.0,
+  "ymax": 6.0,
+  "zmin": 0.0,
+  "zmax": 2.0,
+  "dx": 79.0,
+  "dy": 12.0,
+  "dz": 2.0
+ },
+ "ref_points": {
+  "feed": [
+   18.5,
+   0,
+   0.2
+  ]
+ }
+}

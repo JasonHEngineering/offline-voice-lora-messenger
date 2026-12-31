@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2 parts checklist</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceaf2);--mut:light-dark(#5d6170,#a3a6b8);--line:light-dark(#dfe1e7,#262a3d);--acc:light-dark(#1d2bd8,#8b93ff);--on:light-dark(#fff,#0d0e18);--panel:light-dark(#f3f4f7,#151728);--warn:light-dark(#b4360f,#ff9a6b);--ok:light-dark(#17703a,#6fd394)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1500px;margin:auto;padding:28px max(2vw,16px) 60px}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.1;margin:0 0 10px}
+h1{font-size:clamp(30px,3.6vw,44px)}h2{font-size:24px;margin:34px 0 4px}
+p{max-width:72ch;margin:0 0 10px}.mut{color:var(--mut)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,38%);gap:28px;align-items:start}
+.side{position:sticky;top:12px}
+#view{position:relative;height:min(62vh,600px);min-height:300px;background:var(--panel);border-radius:10px;overflow:hidden}
+#view canvas{display:block;width:100%;height:100%;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
+#pick{min-height:48px;margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=range]{flex:1;accent-color:var(--acc);height:32px}
+.first{border:1px solid var(--warn);border-radius:10px;padding:16px 20px;margin:18px 0}
+.first h2{margin:0 0 6px}.first ol{margin:0;padding-left:22px}.first li{margin:8px 0;max-width:95ch}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 62px 84px 82px;gap:4px 12px;padding:12px 10px;border-top:1px solid var(--line);align-items:start;scroll-margin:20px}
+.item.sel{background:var(--panel);box-shadow:inset 0 0 0 2px var(--acc);border-radius:6px}
+.name{min-height:0;padding:0;border:0;background:none;text-align:left;font-weight:600;font-size:16px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.name:hover{text-decoration-color:var(--acc)}
+span.name{text-decoration:none}
+.spec{font-size:15px}.chk{font-size:14px;color:var(--mut);margin-top:3px}.chk b{color:var(--ink)}
+.tag{font-size:13px;color:var(--ok);margin-left:8px;white-space:nowrap}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.item input{width:100%;height:36px;font:inherit;text-align:right;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 6px}
+.st{font-size:14px;font-weight:600;color:var(--warn);padding-top:7px}.st.ok{color:var(--ok)}
+.num{padding-top:5px}
+.hd{border:0;padding-block:0 4px;font-size:13px;color:var(--mut)}
+.hd *{padding:0}
+a{color:var(--acc)}
+@media(max-width:980px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}}
+@media(max-width:560px){.item{grid-template-columns:repeat(3,minmax(0,1fr))}.item>:first-child{grid-column:1/-1}.hd>:first-child{display:none}}
+@media print{.side,.row,.first{display:none}.main{display:block}.item{break-inside:avoid}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>A2 parts checklist</h1>
+<p class="mut">Click a part to find it in the model, or click the model to find it in the list. Type what you already have and the list shows what is missing. Your numbers are remembered in this browser.</p>
+<p><b>Not tested yet.</b> The board, case and parts have not been built. Testing will not take place until the end of January 2027.</p>
+
+<div class="first">
+<h2>Measure these before ordering the case</h2>
+<ol>
+<li><b>XIAO with its radio board.</b> The radio board plugs onto the top of the XIAO. The model wrongly shows it underneath. From the underside of the XIAO to the highest point, with the antenna plug on, there is 8.5 mm of room. Aim for 8.0 mm or less.</li>
+<li><b>LoRa antenna cable.</b> With the radio board on top, the cable needs about 40 mm plus some slack. One kit measured about 40 mm, while Seeed lists 50 mm. Measure from the plug to the edge of the plate.</li>
+<li><b>ESP32 dev board.</b> Pin rows must be 25.4 mm apart. The model allows for 70 mm overall, antenna and USB sockets included, with a little over 1 mm spare at each end.</li>
+</ol>
+</div>
+
+<div class="main">
+<div>
+<div class="row" role="group" aria-label="How many devices"><span>Devices to build:</span><button data-n="1">One</button><button data-n="2">Two (a pair)</button><button id="copy">Copy what's missing</button></div>
+<p id="sum" aria-live="polite"></p>
+<div id="list"></div>
+</div>
+<div class="side">
+<div id="view"><div id="load">Loading model…</div></div>
+<div id="pick" aria-live="polite" class="mut">No part selected.</div>
+<div class="row"><button data-v="iso">Angle</button><button data-v="front">Front</button><button data-v="back">Back</button><button data-v="side">Left</button><button data-v="right">Right</button><button id="clear">Show all</button></div>
+<div class="row"><label for="ex">Pull apart</label><input type="range" id="ex" min="0" max="60" value="25"></div>
+<div class="row"><label><input type="checkbox" id="shells" checked> Show case</label></div>
+</div>
+</div>
+<p class="mut">Design by Jason H (<a href="https://github.com/JasonHEngineering/offline-voice-lora-messenger" target="_blank" rel="noopener">JasonHEngineering</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Free to use and change with this credit.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+// q = pieces per device (or fix = same number for one or two devices); m = which model parts to light up ("component|label")
+const G = [
+["Made to order", "Order these only after the measurements above.", [
+ {id:"pcb", n:"Circuit board", q:1, s:"One board, 1.6 mm thick. The button board is part of it and snaps off by hand.", c:"Upload kicad/walkie_talkie/production/walkie_talkie.zip.", m:/\|PCB_(main|controls)/},
+ {id:"front", n:"Front shell", q:1, s:"JLC3DP, SLA resin, CBY. File: A2_resin_front_shell.stl", m:/Front_shell/},
+ {id:"rear", n:"Rear shell", q:1, s:"JLC3DP, SLA resin, CBY. File: A2_resin_rear_shell.stl", m:/Rear_shell/},
+ {id:"keys", n:"Button strip, 9 keys", fix:1, s:"JLC3DP, SLA resin, CBY. File: A2_resin_key_strip_9pcs.stl", c:"Each device uses 2 keys, so one strip covers both devices.", m:/Printed_key/}]],
+["Modules", "", [
+ {id:"n16", n:"ESP32-S3-N16R8 dev board", q:1, s:"16 MB flash, 8 MB PSRAM, two 22-pin rows fitted pointing down.", c:"Read the flash size with a flashing tool. Some boards sold as N16R8 have only 8 MB, too small for the speech model.", m:/^N16R8/},
+ {id:"xiao", n:"XIAO ESP32-S3 with Wio-SX1262 radio", q:1, s:"Seeed kit, the version whose radio board clicks onto the XIAO. Not the nRF52840 version.", c:"Solder pins to the XIAO only, never through both boards: that shorts the radio's control lines. Trim the solder tails so they clear the radio board.", m:/^XIAO/},
+ {id:"lora", n:"LoRa antenna, flat", q:1, s:"40 × 7 mm sticky plate with cable. Comes in the Seeed kit.", c:"Must suit 923 MHz. Connect it before the radio is ever powered.", m:/^LoRa ant/},
+ {id:"wifi", n:"Wi-Fi antenna, flat", q:1, s:"37 × 12 mm sticky plate with cable. Comes in the Seeed kit.", c:"The current firmware does not use Wi-Fi, so it can wait.", m:/^Wi-Fi ant/},
+ {id:"oled", n:"0.96 inch OLED display", q:1, s:"SSD1306, I2C, board 25 × 27 mm (Kitsguru KLCD052).", c:"Pin order must be GND, VDD, SCK, SDA. Swap a straight header for a right-angle one.", b:1, m:/^OLED/, u:"https://kitsguru.com/products/0-96-inch-i2c-iic-4-pin-oled-display-module-blue-yellow"},
+ {id:"mic", n:"MS3625 microphone board", q:1, s:"14 mm round, six holes, same as an INMP441 board.", c:"Do not fit pins. It is soldered to thin wires and taped flat.", m:/^Mic MS/},
+ {id:"chg", n:"TP4056 charger with protection", q:1, s:"USB-C, 28 × 17.2 mm, six pads: IN+, IN−, B+, B−, OUT+, OUT−.", c:"Lay it on the bare circuit board and check that all six holes line up.", b:1, m:/^Charger/},
+ {id:"boost", n:"TPS61023 5 V booster", q:1, s:"17.8 × 11.3 mm, four pins on the short edge: Vin, GND, 5V, En.", c:"Test before soldering: En joined to GND must turn the 5 V output off.", b:1, m:/^Boost/},
+ {id:"bat", n:"LiPo battery, 2000 mAh", q:1, s:"3.7 V, size 103450 (10 × 34 × 50 mm), built-in protection, 2-pin JST-PH 2.0 plug.", c:"Check polarity with a meter: plus must reach pin 1 of BT1 (square pad). Some batteries are wired the other way round. Some have a smaller 1.25 mm plug that does not fit.", m:/^LiPo 2000mAh\|(Pouch|PCM)|Battery_plug/}]],
+["Small parts on the boards", "", [
+ {id:"d", n:"Diode 1N5817", q:2, s:"Through-hole, DO-41. Marked D1, D2.", c:"The stripe goes to the square pad.", m:/\|D[12] /},
+ {id:"r1", n:"Resistor 1 kΩ", q:1, s:"Through-hole, 1/4 W, body about 6.3 mm. Marked R1.", m:/\|R1 /},
+ {id:"r2", n:"Resistor 100 kΩ", q:2, s:"Through-hole, 1/4 W. Marked R2, R3.", m:/\|R[23] /},
+ {id:"c1", n:"Capacitor 0.01 µF (10 nF), ceramic", q:1, s:"Marked C1. Often printed 103. Fits either way round. Replaces the 100 nF in the schematic.", c:"Holes are 5 mm apart, so spread the legs if yours are closer. Keep it under about 10 mm tall: the XIAO sits above it.", m:/\|C1 /},
+ {id:"tact", n:"Push button, 5.2 × 5.2 × 5 mm", q:2, s:"Surface-mount. Talk (SW2) and discard (SW3).", c:"Total height must be 5 mm.", m:/^(Talk|Discard) button\|(Body|Stem|Legs)/, u:"https://www.aliexpress.com/item/1005010272405994.html"},
+ {id:"sw", n:"Slide switch SS12D00", q:1, s:"Three pins, 6 mm handle. Marked SW1.", c:"Body 8.5 × 3.5 mm.", m:/^Power switch/, u:"https://www.aliexpress.com/item/1005006035950088.html"}]],
+["Connectors and cables", "All on 2.54 mm spacing unless noted.", [
+ {id:"f22", n:"Female header, 22 pins", q:2, s:"Single row, 8.5 mm tall. Holds the ESP32 board.", c:"Height matters: the charger and booster sit underneath.", m:/Sockets_n16r8/},
+ {id:"f7", n:"Female header, 7 pins", q:2, s:"Single row, 8.5 mm tall. Holds the XIAO.", m:/Sockets_xiao/},
+ {id:"male", n:"Male header strip, 40 pins, straight", q:1, s:"Ordinary type, about 11.5 mm long, 2.5 mm plastic. Cut into: XIAO 2 × 7, J5 and J6 5 each, booster 4, charger 6 singles.", c:"Uses 34 of 40 pins.", m:/Header_p\w+_(1x4|2x7)|Pins_x6|\|J[56] /, x:/N16R8/},
+ {id:"ra", n:"Male header strip, 40 pins, right-angle", fix:1, s:"Cut 2 × 4 pins per device: one for the display, one for DS1 on the board.", c:"One strip covers both devices.", m:/Header_right_angle|\|DS1 /},
+ {id:"ph2", n:"JST-PH socket, 2 pins", q:1, s:"B2B-PH-K, 2.0 mm, upright. Marked BT1.", m:/\|BT1 /},
+ {id:"dup", n:"Jumper wires, female to female", q:9, s:"About 10 cm. Four for the display, five for the button board.", c:"Plugs up to 14 mm long. The two plugs at J6 and J5 must join pin 1 to pin 1.", m:/Plugs_(display|control)|Dupont/},
+ {id:"wire", n:"Thin wire for the microphone", q:6, s:"Six wires of about 10 cm, 28 to 30 AWG stranded.", c:"Roughly 0.6 m per device.", m:/Soldered_wires/}]],
+["Screws", "Self-tapping screws for plastic, pan head, heads up to 5 mm wide. A 2.6 mm screw also passes the board's 2.7 mm holes, but test the grip in resin.", [
+ {id:"s25", n:"Screw 2.5 × 25 mm", q:4, s:"Closes the case from the back.", c:"Not machine screws. Keep to 25 mm: 20 mm does not reach the front shell properly.", m:/Case_screw/},
+ {id:"s6", n:"Screw 2.5 × 6 mm", q:3, s:"Two hold the button board, one holds the main board.", c:"Not 8 mm: it hits the bottom of the button board holes. Tighten gently by hand.", m:/[Bb]oard_screw/}]],
+["Foam and glue", "One small sheet or tube of each is enough for both devices.", [
+ {id:"fo5", n:"Soft foam, about 5 mm", fix:1, s:"Cut 34 × 50 mm per device. Goes between the battery and the pins under the board.", c:"Very soft, so it does not press on the battery. The gap is about 5 mm.", m:/Pouch_cell/},
+ {id:"fo05", n:"Sticky foam, 0.5 mm", fix:1, s:"Cut 32 × 48 mm per device, holds the battery.", m:/Foam_pad/},
+ {id:"fo08", n:"Double-sided foam tape, 0.8 mm", fix:1, s:"Cut 4.6 × 12 mm per device with a 2.5 mm hole for the sound. Holds the microphone.", c:"Closed-cell, so it seals around the sound hole.", m:/Sealing_foam/},
+ {id:"glue", n:"Neutral-cure silicone or hot glue", fix:1, s:"A dot at each corner of the display. The brackets position it but do not hold it in.", m:/^OLED[^|]*\|PCB/}]],
+["Optional", "Not counted as missing.", [
+ {id:"gps", o:1, n:"GPS module QUESCAN AN251", q:1, s:"25 × 25 mm, taped above the battery.", c:"The current firmware does not read the GPS yet.", m:/^GPS/},
+ {id:"ph6", o:1, n:"JST-PH socket, 6 pins", q:1, s:"B6B-PH-K, 2.0 mm, upright. Marked J7, on the back of the board.", m:/\|J7 /},
+ {id:"gpsc", o:1, n:"GPS cable, JST-SH to JST-PH, 6 wires", q:1, s:"J7 order: TX, RX, GND, 3.3 V, SCL, SDA.", c:"I could not find the module's pin order. Read it off the module and match by name, not position.", m:/Plug_GPS/}]]
+];
+const items = G.flatMap(g => g[2]);
+const KEY = "a2-parts-v1";
+let S = {n: 2, have: {}};
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const need = p => p.fix || p.q * S.n, $ = i => document.getElementById(i);
+const miss = p => Math.max(0, need(p) - (S.have[p.id] || 0));
+
+$("list").innerHTML = G.map(([t, d, ps]) => `<h2>${t}</h2>${d ? `<p class="mut">${d}</p>` : ""}<div class="item hd"><span>Part</span><span class="num">Need</span><span class="num">Have</span><span>Status</span></div>` + ps.map(p =>
+ `<div class="item" id="p-${p.id}"><div><button class="name" data-p="${p.id}">${p.n}</button>${p.b ? '<span class="tag">Type used in the model</span>' : ""}<div class="spec">${p.s}${p.u ? ` <a href="${p.u}" target="_blank" rel="noopener">Shop page</a>` : ""}</div>${p.c ? `<div class="chk"><b>Check:</b> ${p.c}</div>` : ""}</div><div class="num" data-need></div><input type="number" min="0" inputmode="numeric" aria-label="Have: ${p.n}" data-h="${p.id}" value="${S.have[p.id] ?? ""}"><div class="st"></div></div>`).join("")).join("");
+
+function refresh() {
+  for (const p of items) {
+    const r = $("p-" + p.id), k = miss(p), st = r.querySelector(".st");
+    r.querySelector("[data-need]").textContent = need(p);
+    st.textContent = k ? (p.o ? "Optional" : "Get " + k) : "Ready"; st.className = "st" + (k && !p.o ? "" : " ok");
+  }
+  for (const b of document.querySelectorAll("[data-n]")) b.setAttribute("aria-pressed", +b.dataset.n === S.n);
+  const req = items.filter(p => !p.o), left = req.filter(miss).length;
+  $("sum").textContent = left ? `${req.length - left} of ${req.length} kinds of part ready.` : "Everything needed is ready.";
+}
+document.addEventListener("input", e => { const h = e.target.dataset.h; if (h) { S.have[h] = Math.max(0, parseInt(e.target.value) || 0); save(); refresh(); } });
+for (const b of document.querySelectorAll("[data-n]")) b.onclick = () => { S.n = +b.dataset.n; save(); refresh(); };
+$("copy").onclick = async () => {
+  const t = `A2 walkie-talkie, still needed for ${S.n} device${S.n > 1 ? "s" : ""}\n` + items.filter(p => !p.o && miss(p)).map(p => `${miss(p)} x ${p.n}: ${p.s}${p.u ? " " + p.u : ""}`).join("\n");
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+    const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); ok = document.execCommand("copy"); a.remove(); }
+  $("copy").textContent = ok ? "Copied" : "Copy failed"; setTimeout(() => $("copy").textContent = "Copy what's missing", 1500);
+};
+refresh();
+
+// ------------------------------------------------------------ model
+const W = 77, H = 107.5, D = 42, view = $("view");
+const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); view.prepend(renderer.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 1, 5000), ctr = new THREE.OrbitControls(cam, renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x666677, 0.85));
+const sun = new THREE.DirectionalLight(0xffffff, 0.7); sun.position.set(80, 140, 160); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(-120, 40, -80); scene.add(fill);
+const b64 = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
+async function fetchJSON(url) {
+  return (await fetch(url)).json();
+}
+const root = new THREE.Group(); let sel = null;
+const hit = (p, m) => p.m.test(m.userData.key) && !(p.x && p.x.test(m.userData.key));
+function paint() {
+  const e = +$("ex").value, on = $("shells").checked;
+  for (const m of root.children) {
+    const u = m.userData, s = sel && hit(sel, m), mt = m.material;
+    m.position.set(u.ex[0] * e, u.ex[1] * e, u.ex[2] * e);
+    m.visible = !u.shell || on || !!s;
+    const op = sel ? (s ? 1 : u.shell ? 0.05 : 0.1) : u.shell ? 0.3 : 1;
+    mt.color.set(s ? 0xff5a1f : 0xffffff); if (!s) mt.color.setRGB(...u.col);
+    mt.transparent = op < 1; mt.opacity = op; mt.depthWrite = op === 1; mt.needsUpdate = true;
+    m.renderOrder = op < 1 ? 2 : 0;
+  }
+}
+function select(p, scroll) {
+  sel = p; paint();
+  document.querySelectorAll(".item.sel").forEach(r => r.classList.remove("sel"));
+  $("pick").textContent = p ? p.n + ": " + p.s : "No part selected.";
+  if (!p) return;
+  const r = $("p-" + p.id); r.classList.add("sel");
+  if (scroll) r.scrollIntoView({block: "center"});
+}
+$("list").addEventListener("click", e => { const p = e.target.dataset.p; if (!p) return; select(items.find(q => q.id === p)); if (innerWidth <= 980) view.scrollIntoView({block: "start"}); });
+$("clear").onclick = () => select(null);
+$("ex").oninput = $("shells").onchange = paint;
+function setView(v) {
+  const c = new THREE.Vector3(0, H / 2, D / 2 + 10), d = {front: [0, .05, 1], iso: [.75, .45, 1], side: [-1, .15, .05], right: [1, .15, .05], back: [.1, .15, -1]}[v];
+  cam.position.copy(c).add(new THREE.Vector3(...d).normalize().multiplyScalar(340 * Math.max(1, .8 / cam.aspect))); ctr.target.copy(c); ctr.update();
+}
+for (const b of document.querySelectorAll("[data-v]")) b.onclick = () => setView(b.dataset.v);
+const ray = new THREE.Raycaster(); let down = null;
+renderer.domElement.addEventListener("pointerdown", e => down = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener("pointerup", e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), cam);
+  const hs = ray.intersectObjects(root.children.filter(m => m.visible)), h = hs.find(q => !q.object.userData.shell) || hs[0];
+  if (!h) return;
+  const p = items.find(q => hit(q, h.object));
+  if (p) select(p, true); else $("pick").textContent = h.object.userData.key.split("|")[1].replace(/_/g, " ") + ": leave this empty, it is a spare position.";
+});
+new ResizeObserver(() => { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }).observe(view);
+cam.aspect = view.clientWidth / view.clientHeight; setView("iso");
+(function loop() { requestAnimationFrame(loop); ctr.update(); renderer.render(scene, cam); })();
+fetchJSON("A2_battery_behind.json").then(d => {
+  for (const m of d.meshes) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(b64(m.pos, Float32Array), 3));
+    g.setIndex(new THREE.BufferAttribute(b64(m.idx, Uint32Array), 1)); g.computeVertexNormals();
+    const shell = m.group.startsWith("shell") && m.comp === "Enclosure";
+    const o = new THREE.Mesh(g, new THREE.MeshStandardMaterial({metalness: .1, roughness: .6, side: shell ? THREE.DoubleSide : THREE.FrontSide}));
+    o.userData = {key: m.comp + "|" + m.label, col: m.colour, shell, ex: d.explode[m.group] || [0, 0, 0]}; root.add(o);
+  }
+  scene.add(root); $("load").remove(); paint();
+  self.A2CHECK = {empty: items.filter(p => !root.children.some(m => hit(p, m))).map(p => p.id), unlisted: root.children.filter(m => !items.some(p => hit(p, m))).map(m => m.userData.key)};
+}).catch(e => $("load").textContent = "Could not load the model: " + e.message);
+}
+</script>
+</body></html>

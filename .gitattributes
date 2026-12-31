@@ -1,2 +1,7 @@
 * text=auto
 *.cact binary
+*.stl binary
+*.FCStd binary
+*.png binary
+*.pdf binary
+*.zip binary

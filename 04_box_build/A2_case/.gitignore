@@ -1,0 +1,5 @@
+__pycache__/
+*.FCBak
+*.FCStd1
+# rebuilt by build_case.py; already packed inside A2_parts_checklist.html
+viewer/*.json
